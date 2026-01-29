@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Work Hours & Pay Calculator</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: auto; }
+        input, button { margin: 5px 0; width: 100%; padding: 8px; }
+        ul { padding-left: 0; }
+        li { list-style: none; padding: 5px 0; border-bottom: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<h2>Work Hours & Pay Calculator</h2>
+
+<form method="POST">
+    <label>Hourly Rate ($)</label>
+    <input type="number" step="0.01" name="rate" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Start Time</label>
+    <input type="time" name="start" required>
+
+    <label>End Time</label>
+    <input type="time" name="end" required>
+
+    <button type="submit">Add Shift</button>
+</form>
+
+<h3>Entries ({{ entry_count }})</h3>
+<ul>
+    {% for e in entries %}
+        <li>{{ e.date }} | {{ e.start }} → {{ e.end }} | {{ e.hours }} hrs</li>
+    {% endfor %}
+</ul>
+
+<h3>Totals</h3>
+<p>Total Hours: {{ total_hours }}</p>
+<p>Total Pay: ${{ total_pay }}</p>
+
+</body>
+</html>
